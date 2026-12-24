@@ -7,7 +7,7 @@ This project builds the records behind that conversation. It turns repeated and 
 
 ## Explore online (no installation needed)
 
-**[Visit the live Intelligence Hub](https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering.html) · [Open the interactive Launch Studio](https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering-studio.html)**
+**[Visit the live Intelligence Hub](https://cleverstreams.com/production-data-engineering.html) · [Open the interactive Launch Studio](https://cleverstreams.com/production-data-engineering-studio.html)**
 
 These public demos open directly in a web browser. No Power BI Desktop, Python, or local server is required.
 
