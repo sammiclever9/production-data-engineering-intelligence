@@ -1,0 +1,17 @@
+shift_id,shift_date,line_id,product_id,shift_name,expected_intervals,accepted_intervals,valid_intervals,machine_units,packaged_units,net_wip_change,recorded_scrap_units,cases_only_gap_units,wip_adjusted_gap_units,residual_units,downtime_minutes,status
+2026-11-02_L-A_Day,2026-11-02,L-A,P-48,Day,8,8,8,14561,14544,2,29,17,15,-14,40,complete
+2026-11-02_L-A_Night,2026-11-02,L-A,P-48,Night,8,8,8,15104,15072,2,30,32,30,0,37,complete
+2026-11-02_L-B_Day,2026-11-02,L-B,P-72,Day,8,8,8,23440,23400,2,29,40,38,9,42,complete
+2026-11-02_L-B_Night,2026-11-02,L-B,P-72,Night,8,8,8,24224,24192,2,30,32,30,0,39,complete
+2026-11-03_L-A_Day,2026-11-03,L-A,P-48,Day,8,7,7,,,,,,,,,incomplete
+2026-11-03_L-A_Night,2026-11-03,L-A,P-48,Night,8,8,8,15681,15648,2,31,33,31,0,41,complete
+2026-11-03_L-B_Day,2026-11-03,L-B,P-72,Day,8,7,7,,,,,,,,,incomplete
+2026-11-03_L-B_Night,2026-11-03,L-B,P-72,Night,8,8,8,25085,25056,2,31,29,27,-4,43,complete
+2026-11-04_L-A_Day,2026-11-04,L-A,P-48,Day,8,8,8,16262,16224,2,31,38,36,5,37,complete
+2026-11-04_L-A_Night,2026-11-04,L-A,P-48,Night,8,7,7,,,,,,,,,incomplete
+2026-11-04_L-B_Day,2026-11-04,L-B,P-72,Day,8,8,7,25953,25920,,31,33,,,39,incomplete
+2026-11-04_L-B_Night,2026-11-04,L-B,P-72,Night,8,8,8,26746,26712,2,32,34,32,0,36,complete
+2026-11-05_L-A_Day,2026-11-05,L-A,P-48,Day,8,7,7,,,,,,,,,incomplete
+2026-11-05_L-A_Night,2026-11-05,L-A,P-48,Night,8,8,8,17363,17328,2,33,35,33,0,38,complete
+2026-11-05_L-B_Day,2026-11-05,L-B,P-72,Day,8,7,7,,,,,,,,,incomplete
+2026-11-05_L-B_Night,2026-11-05,L-B,P-72,Night,8,8,7,27611,27576,2,,35,33,,40,incomplete

@@ -1,0 +1,103 @@
+/// One row for the entire synthetic delivery file. Deliberately disconnected; do not slice by shifts.
+table Intake
+
+	/// Full-run count on the snapshot, not a shift-filtered count.
+	measure 'Raw rows' = MAX ( Intake[Raw deliveries] )
+		formatString: #,##0;-#,##0;0
+
+	/// Full-run count on the snapshot, not a shift-filtered count.
+	measure 'Accepted rows' = MAX ( Intake[Accepted deliveries] )
+		formatString: #,##0;-#,##0;0
+
+	/// Full-run count on the snapshot, not a shift-filtered count.
+	measure 'Duplicate rows' = MAX ( Intake[Duplicate deliveries] )
+		formatString: #,##0;-#,##0;0
+
+	/// Full-run count on the snapshot, not a shift-filtered count.
+	measure 'Superseded rows' = MAX ( Intake[Superseded deliveries] )
+		formatString: #,##0;-#,##0;0
+
+	/// Full-run count on the snapshot, not a shift-filtered count.
+	measure 'Quarantined rows' = MAX ( Intake[Quarantined deliveries] )
+		formatString: #,##0;-#,##0;0
+
+	/// Full-run count on the snapshot, not a shift-filtered count.
+	measure 'Missing hours' = MAX ( Intake[Missing scheduled hours] )
+		formatString: #,##0;-#,##0;0
+
+	/// Full-run count on the snapshot, not a shift-filtered count.
+	measure 'Scheduled hours' = MAX ( Intake[Expected scheduled hours] )
+		formatString: #,##0;-#,##0;0
+
+	/// Full-run count on the snapshot, not a shift-filtered count.
+	measure 'Blocked intervals' = MAX ( Intake[Blocked hours] )
+		formatString: #,##0;-#,##0;0
+
+	/// Full-run count on the snapshot, not a shift-filtered count.
+	measure 'Partial intervals' = MAX ( Intake[Partial hours] )
+		formatString: #,##0;-#,##0;0
+
+	column 'Raw deliveries'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Raw deliveries
+		isHidden
+
+	column 'Accepted deliveries'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Accepted deliveries
+		isHidden
+
+	column 'Duplicate deliveries'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Duplicate deliveries
+		isHidden
+
+	column 'Superseded deliveries'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Superseded deliveries
+		isHidden
+
+	column 'Quarantined deliveries'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Quarantined deliveries
+		isHidden
+
+	column 'Missing scheduled hours'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Missing scheduled hours
+		isHidden
+
+	column 'Expected scheduled hours'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Expected scheduled hours
+		isHidden
+
+	column 'Blocked hours'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Blocked hours
+		isHidden
+
+	column 'Partial hours'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Partial hours
+		isHidden
+
+	partition Intake = m
+		mode: import
+		source =
+				let
+				    Encoded = "H4sIAAAAAAACA2XOzQrCMBAE4Fcpe87FVES8KXoUaj2Kh2Wz2MWQhvxUQXx3IyLSep1vZ9jTA1q8VYatDByEI6xmda1gTcQ+sRmLLrLN3gph4jEpOGbPIbKZlErlkDGgS+ImtFCwlxjFXapIHZtsy0HX5/AZ3N090/uHf9RLBRvb0/WXzRU0GJKg/Sb6eX4B28ENON8AAAA=",
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.GZip),
+				    Rows = Table.FromRecords(Json.Document(Bytes)),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Raw deliveries", Int64.Type}, {"Accepted deliveries", Int64.Type}, {"Duplicate deliveries", Int64.Type}, {"Superseded deliveries", Int64.Type}, {"Quarantined deliveries", Int64.Type}, {"Missing scheduled hours", Int64.Type}, {"Expected scheduled hours", Int64.Type}, {"Blocked hours", Int64.Type}, {"Partial hours", Int64.Type}}, "en-US")
+				in
+				    Typed

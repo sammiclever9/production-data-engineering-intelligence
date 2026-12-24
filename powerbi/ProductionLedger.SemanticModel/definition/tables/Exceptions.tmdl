@@ -1,0 +1,34 @@
+/// One row per nonaccepted reason; each raw delivery has exactly one final routing decision.
+table Exceptions
+
+	/// Nonaccepted deliveries in the selected audit reason; one decision per raw row.
+	measure 'Affected deliveries' = SUM ( Exceptions[Deliveries] )
+		formatString: #,##0;-#,##0;0
+
+	column 'Review reason'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Review reason
+
+	column 'Source reason'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Source reason
+		isHidden
+
+	column 'Deliveries'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Deliveries
+		isHidden
+
+	partition Exceptions = m
+		mode: import
+		source =
+				let
+				    Encoded = "H4sIAAAAAAACA4XQQU8DIRCG4b9COPei3nrVixdNajwZQybwtZ3IDg3Mbm2M/12aVYuRZI/Am2eAlw+7wcQ4mgwqSeza3ibZRvbKsjMHOsVEodiVfUpj9rhk/pK5SIqirqnvEHlCZhS7vv5c/Z+ywRYZUsWBy0Dq950ZgQdI4SSuiVr6qkffB4iyp1i3DpFOHRjv5NX9Hi+TMlHkYEI6VnpAh+Q5cU2yyD5gR1oTU2bMp1G0Y8t35+bO/XSLAx5jQK7Lic+/2JHTOXBN0JI3PfJZit8jjBHBsChyfXYHHuVN6k+4Jvl729cv7EEzJHsCAAA=",
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.GZip),
+				    Rows = Table.FromRecords(Json.Document(Bytes)),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Review reason", type text}, {"Source reason", type text}, {"Deliveries", Int64.Type}}, "en-US")
+				in
+				    Typed

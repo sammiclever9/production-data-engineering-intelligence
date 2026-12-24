@@ -1,0 +1,111 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,array,tikz}
+\definecolor{Ink}{HTML}{102841}
+\definecolor{Teal}{HTML}{006E65}
+\definecolor{Mint}{HTML}{A9F0D4}
+\definecolor{Copper}{HTML}{9D411C}
+\definecolor{Paper}{HTML}{F4F8F7}
+\definecolor{Slate}{HTML}{405669}
+\definecolor{Rule}{HTML}{CEE0DC}
+\definecolor{Soft}{HTML}{E0F2EA}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=Ink,bg=Paper}
+\setbeamercolor{frametitle}{fg=Ink,bg=Paper}
+\setbeamercolor{panel}{fg=Ink,bg=white}
+\setbeamercolor{take}{fg=white,bg=Ink}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{frametitle}{\vskip5pt{\color{Teal}\tiny\bfseries CLEVERSTREAMS LLC\quad /\quad PRODUCTION DATA ENGINEERING}\par\vskip4pt\usebeamerfont{frametitle}\insertframetitle\par\vskip2pt}
+\setbeamertemplate{footline}{\hbox to \paperwidth{\hskip8mm\color{Slate}\tiny CLIENT BRIEF\quad /\quad SYNTHETIC DEMONSTRATION\hfill PROJECT 03\quad /\quad\insertframenumber\hskip8mm}\vskip3mm}
+\newcommand{\card}[3]{\begin{beamercolorbox}[wd=\linewidth,sep=8pt]{panel}{\color{Teal}\scriptsize\bfseries #1}\par\vskip5pt{\large\bfseries #2}\par\vskip6pt{\small #3}\end{beamercolorbox}}
+\newcommand{\take}[1]{\begin{beamercolorbox}[sep=6pt,wd=\linewidth]{take}\small\strut #1\end{beamercolorbox}}
+\newcommand{\lbl}[1]{{\color{Teal}\scriptsize\bfseries #1}}
+\hypersetup{pdftitle={Can we sign off this shift?},pdfauthor={CleverStreams LLC},pdfsubject={Production Data Engineering Intelligence | synthetic demonstration}}
+\begin{document}
+% Speaker: Ask the audience what they do when their counter and their case sheet disagree.
+{\setbeamercolor{background canvas}{bg=Ink}
+\begin{frame}[plain]\color{white}
+{\color{Mint}\small\bfseries CLEVERSTREAMS LLC\quad /\quad MANUFACTURING \& OPERATIONS}\par\vspace{7mm}
+{\fontsize{31}{35}\selectfont\bfseries Can we sign off\\this shift?}\par\vspace{3mm}
+{\large Reconciling machine counts, packed cases and recorded scrap.}\par\vfill
+{\color{Mint}\small PROJECT 03\quad /\quad PRODUCTION DATA ENGINEERING INTELLIGENCE}\par\smallskip
+{\footnotesize Client briefing\quad |\quad Synthetic demonstration, not customer results}\par\vspace{4mm}
+\end{frame}}
+% Speaker: A manager wants to know whether to accept a number, ask a question, or withhold it.
+\begin{frame}{A machine count and a case count tell different stories}
+\begin{columns}[T,onlytextwidth]
+\column{.485\linewidth}\card{01 / AT THE MACHINE}{Units enter the process.}{The counter reports individual units. Some may still be between the counter and the case packer when the shift ends.}
+\column{.485\linewidth}\card{02 / AT PACKING}{Finished cases leave.}{Convert cases to units with the correct pack size. Then check what stayed in process and what scrap was actually recorded.}
+\end{columns}\vfill\take{A difference is a reason to reconcile the records, not a reason to report waste.}\end{frame}
+% Speaker: Bronze, silver and gold are storage layers, not performance ratings.
+\begin{frame}{How a reading becomes a shift total}
+\begin{columns}[T,onlytextwidth]
+\column{.315\linewidth}\card{BRONZE}{Keep the receipt.}{Preserve each delivery: what it said, which hour it described and when it arrived.}
+\column{.315\linewidth}\card{SILVER}{Resolve the hour.}{Use the schedule to identify the correct shift. Separate repeat deliveries, revisions and unresolved conflicts.}
+\column{.315\linewidth}\card{GOLD}{Report what is known.}{Add counts only when the required fields cover every scheduled hour. Leave an unsupported result blank.}
+\end{columns}\vfill\take{A correction received tomorrow can belong to yesterday's shift. Arrival does not change ownership.}\end{frame}
+% Speaker: These are different grains. Several receipts can refer to the same scheduled hour.
+\begin{frame}{133 deliveries do not mean 133 hours of production}
+\begin{columns}[T,onlytextwidth]
+\column{.50\linewidth}\lbl{DELIVERIES / ONE DECISION PER RECORD}\par\medskip
+\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lr@{}}Accepted, including partial readings&\textbf{123}\\Exact repeat&\textbf{1}\\Replaced by a newer revision&\textbf{3}\\Set aside for review&\textbf{6}\\\midrule Total received&\textbf{133}\end{tabular}
+\column{.46\linewidth}\lbl{SCHEDULE / ONE ENTRY PER LINE-HOUR}\par\medskip
+\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}lr@{}}Fully populated&\textbf{121}\\Usable but partial&\textbf{2}\\Received but blocked&\textbf{4}\\No delivery&\textbf{1}\\\midrule Total expected&\textbf{128}\end{tabular}
+\end{columns}\vfill\take{Two simulated lines, four shift-start dates, 16 shifts. Nine shifts had all required readings.}\end{frame}
+% Speaker: Walk down the right column, retaining the sign. WIP means work in process.
+\begin{frame}{One complete shift still has a 14-unit question}
+\lbl{WORKED EXAMPLE / LINE A / DAY SHIFT / NOVEMBER 2 / SIMULATED}\par\medskip
+\renewcommand{\arraystretch}{1.22}\begin{tabular}{@{}p{.31\linewidth}p{.43\linewidth}r@{}}
+\toprule\textbf{Start with} & \textbf{Calculation in units} & \textbf{Balance}\\\midrule
+Machine vs. packing & 14,561 counted $-$ 14,544 packed & $+17$\\
+Work in process (WIP) & $17 - 2$ additional units in process & $+15$\\
+Recorded scrap & $15 - 29$ logged scrap units & \textbf{$-14$}\\\bottomrule
+\end{tabular}\par\medskip
+\small Packing reported 303 cases of 48 units. The closing WIP count was two units above the opening count.
+\vfill\take{The records account for 14 more units than the counter shows. That's a discrepancy, not negative scrap.}\end{frame}
+% Speaker: Present partial results as partial. A blank is not a measured zero.
+\begin{frame}{Keep a known count. Withhold an unknown one.}
+\lbl{PARTIAL SHIFT / LINE B / DAY SHIFT / NOVEMBER 4 / SIMULATED}\par\medskip
+\begin{columns}[T,onlytextwidth]
+\column{.485\linewidth}\card{SUPPORTED}{33 units}{25,953 machine units minus 25,920 packed units. Both fields were present for all eight hours.}
+\column{.485\linewidth}\card{NOT SUPPORTED}{Final balance: unknown}{One hour lacked its closing work-in-process count. Without that change, the adjusted balance and final discrepancy cannot be calculated.}
+\end{columns}\vfill\take{A shift can be incomplete without making every number in it unusable.}\end{frame}
+% Speaker: Replayed delivery, conflict and revision must mean different things to the reviewer.
+\begin{frame}{Three messages can look like duplicates. Only one is.}
+\begin{columns}[T,onlytextwidth]
+\column{.315\linewidth}\card{REPEAT}{Same hour, version and values.}{Keep both receipts for traceability. Count their production only once.}
+\column{.315\linewidth}\card{REVISION}{A newer source version.}{Evaluate the newer version, even if an older one arrives later. If the new one is invalid, do not quietly use the old one.}
+\column{.315\linewidth}\card{CONFLICT}{Same latest version, different values.}{Neither value has priority. Set both aside and leave the hour unresolved until its owner checks the source.}
+\end{columns}\vfill\take{The delivery trail tells the reviewer why a number was used, replaced or set aside.}\end{frame}
+% Speaker: Even a well-formed net sum may hide exception volume. Do not average percentage tiles.
+\begin{frame}{A small total can hide two different problems}
+\lbl{NOVEMBER 2 / TWO COMPLETE DAY SHIFTS / SIGNED DISCREPANCY IN UNITS}\par\medskip
+\centering\begin{tikzpicture}[x=.26cm,y=.78cm]
+\draw[Rule,thick] (0,-.70)--(0,2.22);
+\node[font=\tiny,text=Slate] at (0,2.42){RECONCILED: 0};
+\foreach \y/\name in {1.8/LINE A,.9/LINE B,0/COMBINED}{
+\node[anchor=east,text=Ink,font=\scriptsize\bfseries] at (-19,\y){\name};}
+\fill[Copper] (-14,1.62) rectangle (0,1.98);
+\node[anchor=east,text=Copper,font=\small\bfseries] at (-14.25,1.8){$-14$};
+\fill[Teal] (0,.72) rectangle (9,1.08);
+\node[anchor=west,text=Teal,font=\small\bfseries] at (9.25,.9){$+9$};
+\fill[Ink] (-5,-.18) rectangle (0,.18);
+\node[anchor=east,text=Ink,font=\small\bfseries] at (-5.25,0){$-5$};
+\end{tikzpicture}\par\medskip
+\begin{flushleft}\small The two differences partly cancel. Open both underlying shift records before assigning a cause. A small net does not mean both lines balanced.\end{flushleft}
+\vfill\take{For rates, add compatible numerators and denominators first. Do not average shift percentages.}\end{frame}
+% Speaker: Do not imply data from a live plant, guaranteed savings, OEE, or an audit certification.
+\begin{frame}{What this demonstration establishes}
+\begin{columns}[T,onlytextwidth]
+\column{.485\linewidth}\card{CHECKED}{A repeatable calculation}{The generator supplies the same synthetic inputs. The delivery trail explains each decision, and the shift figures can be reconstructed from the hourly rows. SQLite and PySpark matched on all 16 shift rows, including blanks.}
+\column{.485\linewidth}\card{NOT ESTABLISHED}{A real plant's performance}{No customer data, savings or actual scrap reduction. The fixture has no verified good-unit count or ideal run speed for a defensible overall equipment effectiveness (OEE) score.}
+\end{columns}\vfill\take{A correct calculation on invented records does not validate a real site's definitions or sensors.}\end{frame}
+% Speaker: Ask the plant owner to choose one historical shift they have permission to share.
+\begin{frame}{A practical pilot starts with one shift}
+\begin{columns}[T,onlytextwidth]
+\column{.315\linewidth}\card{01 / PERMISSION}{One historical export.}{Agree on ownership and remove names or identifiers the review does not need. No live connection required.}
+\column{.315\linewidth}\card{02 / REPLAY}{Trace the totals.}{Map counters, case sizes, WIP, scrap, revisions and the shift clock. Compare the output with the supervisor's signed shift sheet.}
+\column{.315\linewidth}\card{03 / DECIDE}{Agree before scaling.}{Continue only if each reported figure is traceable and each unknown has a reason and an owner to review it.}
+\end{columns}\vfill\take{Next conversation: Which one shift would you trust us to reconcile alongside its owner?}\end{frame}
+\end{document}

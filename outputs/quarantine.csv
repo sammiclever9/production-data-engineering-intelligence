@@ -1,0 +1,7 @@
+delivery_id,received_at,interval_id,revision,line_id,product_id,machine_units,case_count,wip_open_units,wip_close_units,recorded_scrap_units,downtime_minutes,shift_id,decision,reason
+D0039,2026-11-03T12:05:00Z,2026-11-03_L-A_Day/06,1,L-A,P-48,1726,-2,20,15,3,10,2026-11-03_L-A_Day,quarantined,negative_source_count
+D0055,2026-11-03T11:05:00Z,2026-11-03_L-B_Day/05,1,L-B,P-72,2742,38,26,25,7,10,2026-11-03_L-B_Day,quarantined,conflicting_latest_payloads
+D0056,2026-11-03T11:07:00Z,2026-11-03_L-B_Day/05,1,L-B,P-72,2743,38,26,25,7,10,2026-11-03_L-B_Day,quarantined,conflicting_latest_payloads
+D0081,2026-11-05T04:00:00Z,2026-11-04_L-A_Night/04,2,L-A,P-48,2257,47,17,12,6,78,2026-11-04_L-A_Night,quarantined,invalid_downtime
+D0121,2026-11-05T11:05:00Z,2026-11-05_L-B_Day/05,1,L-B,P-UNKNOWN,3747,52,19,20,2,0,2026-11-05_L-B_Day,quarantined,dimension_mismatch
+D0133,2026-11-02T07:05:00Z,UNSCHEDULED/01,1,L-UNKNOWN,P-48,2022,42,18,23,1,0,,quarantined,unknown_interval

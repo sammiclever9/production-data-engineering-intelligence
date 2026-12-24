@@ -1,0 +1,164 @@
+/// One row per scheduled shift; NULL is not zero. Source: outputs/gold_shifts.csv reconciled to outputs/studio.json.
+table Shifts
+
+	/// Scheduled shifts in the current filter context.
+	measure 'Scheduled shifts' = COALESCE ( COUNTROWS ( Shifts ), 0 )
+		formatString: #,##0;-#,##0;0
+
+	/// Shifts with all required inputs. These are the common comparison set for all reconciliation measures.
+	measure 'Complete shifts' = COALESCE ( COUNTROWS ( FILTER ( Shifts, Shifts[Status] = "complete" ) ), 0 )
+		formatString: #,##0;-#,##0;0
+
+	/// Incomplete shifts excluded from these reconciled totals; not an estimate of their units.
+	measure 'Shifts withheld' = [Scheduled shifts] - [Complete shifts]
+		formatString: #,##0;-#,##0;0
+
+	/// Fraction of selected shifts with complete inputs.
+	measure 'Complete share' = DIVIDE ( [Complete shifts], [Scheduled shifts] )
+		formatString: 0.0%
+
+	/// Machine units minus packaged units on complete shifts; signed units, not scrap.
+	measure 'Cases-only gap' = IF ( [Complete shifts] > 0, SUMX ( FILTER ( Shifts, Shifts[Status] = "complete" ), Shifts[Cases gap] ), BLANK () )
+		formatString: #,##0;-#,##0;0
+
+	/// Cases-only gap less change in work in process, on the same complete shifts.
+	measure 'WIP-adjusted gap' = IF ( [Complete shifts] > 0, SUMX ( FILTER ( Shifts, Shifts[Status] = "complete" ), Shifts[WIP gap] ), BLANK () )
+		formatString: #,##0;-#,##0;0
+
+	/// Measured scrap on complete shifts.
+	measure 'Logged scrap' = IF ( [Complete shifts] > 0, SUMX ( FILTER ( Shifts, Shifts[Status] = "complete" ), Shifts[Recorded scrap] ), BLANK () )
+		formatString: #,##0;-#,##0;0
+
+	/// Sum of signed complete-shift residuals after WIP change and recorded scrap. Opposite signs can cancel.
+	measure 'Signed residual' = IF ( [Complete shifts] > 0, SUMX ( FILTER ( Shifts, Shifts[Status] = "complete" ), Shifts[Residual] ), BLANK () )
+		formatString: #,##0;-#,##0;0
+
+	/// Sum of the absolute residual per complete shift. Not the absolute value of the grand total and not machine loss.
+	measure 'Absolute residual' = IF ( [Complete shifts] > 0, SUMX ( FILTER ( Shifts, Shifts[Status] = "complete" ), ABS ( Shifts[Residual] ) ), BLANK () )
+		formatString: #,##0;-#,##0;0
+
+	/// Complete shifts with any nonzero residual; this demo imposes no tolerance.
+	measure 'Open differences' = COALESCE ( COUNTROWS ( FILTER ( Shifts, Shifts[Status] = "complete" && Shifts[Residual] <> 0 ) ), 0 )
+		formatString: #,##0;-#,##0;0
+
+	/// First restore incomplete data, then check largest absolute shift differences, then balanced shifts.
+	measure 'Queue order' = MIN ( Shifts[Priority] )
+		formatString: #,##0;-#,##0;0
+
+	column 'Shift ID'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Shift ID
+
+	column 'Date'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Line'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Line
+
+	column 'Product'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Product
+
+	column 'Shift'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Shift
+
+	column 'Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status
+
+	column 'Expected hours'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Expected hours
+		isHidden
+
+	column 'Accepted hours'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Accepted hours
+		isHidden
+
+	column 'Fully valid hours'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Fully valid hours
+		isHidden
+
+	column 'Machine units'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Machine units
+		isHidden
+
+	column 'Packaged units'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Packaged units
+		isHidden
+
+	column 'WIP change'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: WIP change
+		isHidden
+
+	column 'Recorded scrap'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Recorded scrap
+		isHidden
+
+	column 'Cases gap'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Cases gap
+		isHidden
+
+	column 'WIP gap'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: WIP gap
+		isHidden
+
+	column 'Residual'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Residual
+		isHidden
+
+	column 'Downtime minutes'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Downtime minutes
+		isHidden
+
+	column 'Action'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Action
+
+	column 'Priority'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: Priority
+		isHidden
+
+	partition Shifts = m
+		mode: import
+		source =
+				let
+				    Encoded = "H4sIAAAAAAACA+2YT2vbMBiHv4rx2QH9l91b02xQ6EZZDzuMUYTiJaKpHRJ5Wxn97pNrtsiJLMktKTnk+L6WHOXh4ac3+fYnvVuqHzq5nqUXKQKITSCcAHR/M7m8n4mnNEtnQpe9Z6Z3o6q2ZxaZ4nZTzxupTX07IblpvLzRlN3+Oy10szWlrB/Xq9K8LEs//F6XUpfzZFk3G/Msz9JLKct1v/WxWa2ekp9ipezuJyGX5uOTplLadCChDJpDCPkgFmb7rk1Iln69vk3kUlQLc1yUpV9KWW/mZtVWbsTatIosvRLbcpss2hLybkdX0Hb9Vs0bsUovJtC8bVb/qrR6LJNHVTW6NB9DQHtyrerKfMGrZSkfElk3lTlBy0XVG6WfzKmfMx/nz2qx1G8i/e8Nx2ZNISAO1hRwFGSNQY81Rhbr9tmONXCRxtwiPRUrUcly3qMMkQ/zNEbn6R5kjt5bZ4RJ69Q+YtMGYKzOBNiIcxtx4ZQZxchc+ClHyezl/E4yI4KQQ2ZEYHF8mYugzHgIM/ZkM35tNqtqHGTuhMwPIFdm0SHjrmsj7jr7lLuuxXm30Sp3rLv6EHfX/w/cbND1pkxUtW725IZ+6kNy49NLapa7bkXKSB6WG/blxrbcMCg3gUG5iQ/zNEbuMUl9lrvDjvzUo+Q+ieSmIKeO5KaAsrFyt1fmf+SI90Y+98SHYy5JOBgkxBPf5MRGa4YYcoQIe7k4R4ZIbocIsznT4Lg3jBn4MQ8pTV6f1+cw6dBjH/lpjODHjPA8kjqiBcWuKCkQiOHuuypjmfeGQQ9x4ice5fpJxDfjhDmYMw4jBm/UB07sWEHhwZsFZxM6hJl6kpueB++3xUmA+pDc9OQGb46ZI1BMG0UM3rgvN7XlxmG586DczId5GiP3efAeL3eAepTc45L7aPclZ9DxuxJxysOj9wF4j+BD0Ht/uHqQ8+fvfwETQvxd3BYAAA==",
+				    Bytes = Binary.Decompress(Binary.FromText(Encoded, BinaryEncoding.Base64), Compression.GZip),
+				    Rows = Table.FromRecords(Json.Document(Bytes)),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Shift ID", type text}, {"Date", type text}, {"Line", type text}, {"Product", type text}, {"Shift", type text}, {"Status", type text}, {"Expected hours", Int64.Type}, {"Accepted hours", Int64.Type}, {"Fully valid hours", Int64.Type}, {"Machine units", Int64.Type}, {"Packaged units", Int64.Type}, {"WIP change", Int64.Type}, {"Recorded scrap", Int64.Type}, {"Cases gap", Int64.Type}, {"WIP gap", Int64.Type}, {"Residual", Int64.Type}, {"Downtime minutes", Int64.Type}, {"Action", type text}, {"Priority", Int64.Type}}, "en-US")
+				in
+				    Typed

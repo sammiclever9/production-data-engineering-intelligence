@@ -1,0 +1,13 @@
+{
+  "raw_rows": 133,
+  "accepted_rows": 123,
+  "duplicate_rows": 1,
+  "superseded_rows": 3,
+  "quarantined_rows": 6,
+  "expected_intervals": 128,
+  "missing_intervals": 1,
+  "blocked_intervals": 4,
+  "partial_intervals": 2,
+  "complete_shifts": 9,
+  "total_shifts": 16
+}

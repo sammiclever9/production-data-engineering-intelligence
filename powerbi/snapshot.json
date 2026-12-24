@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "sha256": {
+    "gold_shifts.csv": "6c86e5729a23d7beece0fc89fd1ebcc579ea15731edfbce27da515b25082aa9a",
+    "studio.json": "3a6005cc30c4e658a66ce355d3b562dec96fd58135958ff595eab81fd44a1b69"
+  }
+}

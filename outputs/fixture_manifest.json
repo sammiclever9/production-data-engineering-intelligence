@@ -1,0 +1,58 @@
+{
+  "fixture": "cleverstreams-production-v1",
+  "generated_files": {
+    "event_audit.csv": {
+      "bytes": 16483,
+      "sha256": "4dc2c1f4587aed64ec5955e7e31c4ca2ba99c685ddc7510c97ce92dbb7d215c4"
+    },
+    "gold_shifts.csv": {
+      "bytes": 1570,
+      "sha256": "6c86e5729a23d7beece0fc89fd1ebcc579ea15731edfbce27da515b25082aa9a"
+    },
+    "quality_summary.json": {
+      "bytes": 271,
+      "sha256": "78d32282bb4273a29a454992e7694d1332c795236ebdd73b1f88d7568bcb488d"
+    },
+    "quarantine.csv": {
+      "bytes": 962,
+      "sha256": "44b1c92b566cf99b964a443be40ce0d3f30459d566889d8e4cd9959b4b409e1c"
+    },
+    "silver_intervals.csv": {
+      "bytes": 17388,
+      "sha256": "cab6e557a98c99ec0c86db32a6fb93b3f3d99388780cbcc8a098684437fb3033"
+    },
+    "studio.json": {
+      "bytes": 154689,
+      "sha256": "3a6005cc30c4e658a66ce355d3b562dec96fd58135958ff595eab81fd44a1b69"
+    }
+  },
+  "grain": "hourly line-product observations; 8 expected hours per line-product-shift",
+  "lines": [
+    "L-A",
+    "L-B"
+  ],
+  "products": [
+    "P-48",
+    "P-72"
+  ],
+  "schema_version": 1,
+  "shift_start_dates_utc": [
+    "2026-11-02",
+    "2026-11-05"
+  ],
+  "source_files": {
+    "data/bronze/production_events.csv": {
+      "bytes": 10680,
+      "sha256": "d2c791d823c1c98dc1de9c7f7c8d9b8b128aaa75b1f009cadf27bd613ddfa229"
+    },
+    "data/reference/expected_intervals.csv": {
+      "bytes": 11870,
+      "sha256": "f59061da4d1c4b42bd0293d61eb9eff29b01c98d5d9488ee9d8da99aa4eac804"
+    },
+    "data/reference/products.csv": {
+      "bytes": 42,
+      "sha256": "eec7ded382d1cc733f7483492c792d8fb8557a23e272648fd8566c608a6e5256"
+    }
+  },
+  "synthetic": true
+}

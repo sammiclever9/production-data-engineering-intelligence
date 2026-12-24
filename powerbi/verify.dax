@@ -1,0 +1,29 @@
+// Power BI Desktop > DAX query view, after Home > Refresh.
+// All-snapshot expectations: 16, 9, 7, 0.5625, 290, 272, 276, -4, 32, 4.
+EVALUATE ROW (
+    "Scheduled", [Scheduled shifts], "Complete", [Complete shifts],
+    "Withheld", [Shifts withheld], "CompleteFrac", [Complete share],
+    "CasesOnly", [Cases-only gap], "WIPAdjusted", [WIP-adjusted gap],
+    "LoggedScrap", [Logged scrap], "Net", [Signed residual],
+    "AbsAcrossShifts", [Absolute residual], "NonzeroComplete", [Open differences]
+)
+
+// Full-file authoritative routing. Missing hours count schedule slots, NOT rejected rows.
+// Expected 133, 123, 1, 3, 6, 128, 1, 4, 2.
+EVALUATE ROW (
+    "Raw", [Raw rows], "Accepted", [Accepted rows], "Duplicates", [Duplicate rows],
+    "Superseded", [Superseded rows], "Quarantined", [Quarantined rows],
+    "ExpectedHours", [Scheduled hours], "MissingHours", [Missing hours],
+    "BlockedHours", [Blocked intervals], "PartialHours", [Partial intervals]
+)
+
+// Filter probe: first shift net -14, abs 14; missing L-A Day shift on Nov 5: withheld 1, units blank.
+EVALUATE
+    FILTER (
+        SUMMARIZECOLUMNS ( Shifts[Date], Shifts[Line], Shifts[Shift],
+            "Complete", [Complete shifts], "Withheld", [Shifts withheld],
+            "NetUnits", [Signed residual], "AbsUnits", [Absolute residual] ),
+        Shifts[Line] = "L-A" && Shifts[Shift] = "Day" &&
+        Shifts[Date] IN { "2026-11-02", "2026-11-05" }
+    )
+ORDER BY Shifts[Date]
