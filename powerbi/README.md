@@ -1,9 +1,11 @@
 # Production Ledger | Power BI
 **Question:** Which production shifts can we close, and which ones need better evidence before anyone calls a difference “scrap”?
 
-![Static data-rendered preview: nine complete shifts and seven withheld, with minus four signed residual units versus 32 absolute units.](preview.png)
+![Native Power BI data-quality and review-queue dashboard](dashboard.png)
 
-*The PNG is a rendering of the project data, not a screenshot from Power BI Desktop.* The interactive report is [ProductionLedger.pbip](ProductionLedger.pbip). This dataset is an invented four-day fixture, not a client result or a live production feed.
+[View the native shift-close findings page](shift-close.png).
+
+*The native PNGs are rendered from Power BI Desktop's PDF export, cropped to the report canvas to exclude application chrome. The shift-close export retains Desktop's no-filter tooltip. The [separate data-rendered design preview](preview.png) is retained for reproducibility.* The interactive report is [ProductionLedger.pbip](ProductionLedger.pbip). This dataset is an invented four-day fixture, not a client result or a live production feed.
 
 ## Explore on Windows
 1. Download/extract the complete repository. Keep the PBIP file and both adjacent `.Report` and `.SemanticModel` directories together.
@@ -38,6 +40,6 @@ python powerbi/tools/render_preview.py
 ```
 The builder cross-checks the gold CSV against the Studio JSON, then imports only the derived shift, intake and exception summaries. It never transfers raw client data. The checker decodes the embedded model, validates report bindings and coverage arithmetic, and checks signed/absolute and withheld-row behavior against the frozen demonstration. A change to the fixture may intentionally break regression checks; review the findings, preview, and expected values before updating them. You can pass `--source-root` or `--out` to use a different local location.
 
-**Validation boundary:** The JSON schema and snapshot checks do not run the Microsoft model engine. [verify.dax](verify.dax) contains independent extract and slicer probes to run in Desktop after refreshing. This package is Power BI source, not a PBIX binary or a published service dashboard.
+**Windows Desktop validation (December 23, 2026 ET):** the freshly cloned exact release commit `5d1c936d5ad810e4edeaa93ac6b4c6907618de2d` opened and refreshed all three import tables. Native visuals showed 9 complete, 7 withheld, −4 signed and 32 absolute residual units. Nov 2 selected produced 4 complete, 0 withheld, −5 signed and 23 absolute; Nov 5/L-A/Day yielded 0 complete, 1 withheld, and blank residuals. Clearing the slicers restored 9/7/−4/32. The second page displayed 133 raw, 123 accepted, 6 quarantined, and 1 missing hour with the review queue. Both pages exported natively. The aggregate 290/272/276 reconciliation was independently checked against the fixture; separate DAX Query View queries in [verify.dax](verify.dax) were not executed. This package is editable Power BI source, not a PBIX binary or hosted Service dashboard.
 
 Format references: [Microsoft: enhanced PBIR](https://learn.microsoft.com/en-us/power-bi/developer/embedded/projects-enhanced-report-format) · [semantic model folder / TMDL](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset) · [opening PBIP projects](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview).

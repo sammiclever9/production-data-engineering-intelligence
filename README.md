@@ -19,11 +19,11 @@ This project builds the records behind that conversation. It turns repeated and 
 
 ## Explore the Power BI report
 
-![Production ledger dashboard — data-rendered preview](powerbi/preview.png)
+![Native Power BI production data-quality and shift review dashboard](powerbi/dashboard.png)
 
-*Static data-rendered preview, not a native Power BI Desktop screenshot.*
+*Actual Power BI Desktop report canvas, rendered to PNG from native PDF export. [View the shift-reconciliation findings page](powerbi/shift-close.png).*
 
-[Open the interactive Power BI project and instructions](powerbi/README.md). Download or clone the repository, open `powerbi/ProductionLedger.pbip` in Power BI Desktop for Windows, then refresh the embedded data. The report separates complete-shift signed residuals from absolute unresolved units and shows withheld shifts in its review queue. Source definitions, data, and field bindings passed offline checks; native Desktop validation is pending.
+[Open the interactive Power BI project and instructions](powerbi/README.md). Download or clone the repository, open `powerbi/ProductionLedger.pbip` in Power BI Desktop for Windows, then refresh the embedded data. The report separates complete-shift signed residuals from absolute unresolved units and shows withheld shifts in its review queue. Source definitions, data, and bindings passed offline checks. The exact released project was opened and refreshed in Power BI Desktop for Windows. Verified 9 complete and 7 withheld shifts, −4 signed and 32 absolute units; Nov 2 changed the residuals to −5 and 23, and an incomplete shift displayed blanks. See the [Desktop validation notes](powerbi/README.md).
 
 ## Try the browser Hub and Launch Studio
 
