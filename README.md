@@ -5,6 +5,12 @@ A shift lead sees 14,561 units on the machine counter but only 14,544 in finishe
 
 This project builds the records behind that conversation. It turns repeated and revised hourly readings into an auditable shift ledger, surfaces unresolved exceptions, and withholds a number when its source is missing. All names, dates, counts and anomalies are a deterministic teaching fixture. No client, employer, personnel, or live factory data is used.
 
+## Explore online (no installation needed)
+
+**[Visit the live Intelligence Hub](https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering.html) · [Open the interactive Launch Studio](https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering-studio.html)**
+
+These public demos open directly in a web browser. No Power BI Desktop, Python, or local server is required.
+
 ## What the run actually found
 
 | Measurement | Result |
@@ -25,16 +31,14 @@ This project builds the records behind that conversation. It turns repeated and 
 
 [Open the interactive Power BI project and instructions](powerbi/README.md). Download or clone the repository, open `powerbi/ProductionLedger.pbip` in Power BI Desktop for Windows, then refresh the embedded data. The report separates complete-shift signed residuals from absolute unresolved units and shows withheld shifts in its review queue. Source definitions, data, and bindings passed offline checks. The exact released project was opened and refreshed in Power BI Desktop for Windows. Verified 9 complete and 7 withheld shifts, −4 signed and 32 absolute units; Nov 2 changed the residuals to −5 and 23, and an incomplete shift displayed blanks. See the [Desktop validation notes](powerbi/README.md).
 
-## Try the browser Hub and Launch Studio
-
-**[Visit the live Intelligence Hub](https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering.html) · [Try the interactive Launch Studio](https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering-studio.html)** (no Power BI or local installation required).
+## Optional: Run the Hub and Launch Studio locally (developers)
 
 Run a local server from the repository root:
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [Intelligence Hub](http://127.0.0.1:8000/web/production-data-engineering.html) or [Launch Studio](http://127.0.0.1:8000/web/production-data-engineering-studio.html). Select a line, shift, and interval to trace the reconciliation back to accepted or quarantined deliveries. The same `outputs/studio.json` that the tested pipeline emits drives the browser, so a rebuild updates the replay. No external libraries, service account, or live data feed is required. Run `node tests/test_studio.cjs` to check every shift and hourly drill-through against the actual page event handlers (DOM harness, not a real-browser visual check).
+After starting the local server, open `http://127.0.0.1:8000/web/production-data-engineering.html` (Hub) or `http://127.0.0.1:8000/web/production-data-engineering-studio.html` (Studio). These addresses work only on the computer running that server; for public access, use the live links above. Select a line, shift, and interval to trace the reconciliation back to accepted or quarantined deliveries. The same `outputs/studio.json` that the tested pipeline emits drives the browser, so a rebuild updates the replay. No external libraries, service account, or live data feed is required. Run `node tests/test_studio.cjs` to check every shift and hourly drill-through against the actual page event handlers (DOM harness, not a real-browser visual check).
 
 ## Try it
 
