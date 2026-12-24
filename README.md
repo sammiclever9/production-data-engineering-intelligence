@@ -27,6 +27,8 @@ This project builds the records behind that conversation. It turns repeated and 
 
 ## Try the browser Hub and Launch Studio
 
+**[Visit the live Intelligence Hub](https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering.html) · [Try the interactive Launch Studio](https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering-studio.html)** (no Power BI or local installation required).
+
 Run a local server from the repository root:
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
